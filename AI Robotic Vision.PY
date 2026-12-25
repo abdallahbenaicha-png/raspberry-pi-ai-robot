@@ -2,16 +2,12 @@
 import cv2
 import time
 from ultralytics import YOLO
-
-# =====================================
 # AI MODEL
-# =====================================
 
 model = YOLO("yolov8n.pt")
 
-# =====================================
+
 # RASPBERRY PI CAMERA
-# =====================================
 
 camera = cv2.VideoCapture(0)
 
@@ -25,9 +21,8 @@ if not camera.isOpened():
 print("CAMERA CONNECTED")
 print("YOLO OBJECT TRACKING STARTED")
 
-# =====================================
+
 # REAL-TIME OBJECT DETECTION
-# =====================================
 
 while True:
 
@@ -84,9 +79,8 @@ while True:
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break
 
-# =====================================
 # STOP
-# =====================================
+
 
 camera.release()
 cv2.destroyAllWindows()
